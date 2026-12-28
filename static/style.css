@@ -139,6 +139,8 @@ legend, .field-label { display: block; padding: 0; margin-bottom: 0.4rem; font-w
 
 .shopping { list-style: none; margin: 0.9rem 0 0; padding: 0; }
 .shopping li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.15rem 0; }
+/* Keeps a price such as $3.00 on one line. */
+.shopping li span:last-child { white-space: nowrap; }
 .shopping .total { margin-top: 0.3rem; padding-top: 0.4rem; border-top: 1px solid var(--line); font-weight: bold; }
 .card .short-by { margin: 0.5rem 0 0; color: var(--cook); font-weight: bold; }
 

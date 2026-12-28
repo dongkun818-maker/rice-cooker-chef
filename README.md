@@ -72,8 +72,9 @@ The matching uses plain rules, not AI, so the same answers always give the same 
 
 This project was built with a lot of help from Claude Code, an AI coding assistant by Anthropic.
 
-- **I decided** the problem, the audience, the rice-cooker-only idea, the ingredient and budget inputs, and the requirements.
+- **I picked** the idea.
 - **Claude Code wrote** the first version of the code, page design, recipes, price estimates, tests, this README and the demo script. It also ran the tests and checked the pages in a browser.
+- **The demo video** was recorded and edited automatically by Claude Code. Its voiceover is an AI-generated voice (Kokoro, a free open-source text-to-speech model, voice "am_michael") reading the demo script. It is not a recording of me.
 - **The app itself uses no AI** when it runs.
 
 ## Limits
