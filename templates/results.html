@@ -63,7 +63,7 @@
 
 {% if groups.over_budget %}
 <section>
-  <h2 class="lamp">Just over budget</h2>
+  <h2 class="lamp">Over your budget</h2>
   <ul class="cards">{% for result in groups.over_budget[:3] %}{{ recipe_card(result) }}{% endfor %}</ul>
 </section>
 {% endif %}
