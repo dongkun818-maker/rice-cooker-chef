@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.name }} | Rice Cooker Chef{% endblock %}
+
+{% block content %}
+<a class="back" href="{{ url_for('results') }}?{{ query }}">&larr; All my recipes</a>
+<h1>{{ recipe.name }}</h1>
+<p class="intro">{{ recipe.summary }}</p>
+<p class="facts">
+  {{ recipe.minutes }} min, serves {{ recipe.servings }}{% if vegetarian %}, vegetarian{% endif %}{% if not fridge %}, no fridge needed{% endif %}
+</p>
+<p class="facts">
+  {% if allergens %}Contains or may contain: {{ allergens|join(", ") }}.{% else %}No major allergens listed.{% endif %}
+  Check your own labels.
+</p>
+
+<section class="panel">
+  <h2>Ingredients</h2>
+  <ul class="ingredient-list">
+    {% for item in recipe.ingredients %}
+    {% set ingredient = ingredients[item.id] %}
+    <li>
+      <span><strong>{{ ingredient.name }}</strong>, {{ item.amount }}</span>
+      <span class="ingredient-status">
+        {% if item.id in owned_ids %}You have it
+        {% elif item.optional %}Optional
+        {% else %}Buy: {{ ingredient.pack }}, about {{ ingredient.price_cents|dollars }}{% endif %}
+        {% if ingredient.needs_fridge %}<br>Keep cold{% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="hint">1 cup here means the small cup that comes with a rice cooker (180 ml).</p>
+</section>
+
+<section class="panel">
+  <h2>Steps</h2>
+  <p class="hint">Tick each step as you go.</p>
+  <ol class="steps">
+    {% for step in recipe.steps %}
+    <li><label><input type="checkbox"> <span>{{ step }}</span></label></li>
+    {% endfor %}
+  </ol>
+  <p class="done-when"><strong>It is done when:</strong> {{ recipe.done_when }}</p>
+</section>
+
+<section class="panel safety-panel">
+  <h2>Stay safe</h2>
+  <ul>
+    {% for tip in recipe.safety %}
+    <li>{{ tip }}</li>
+    {% endfor %}
+    <li>Never fill the pot past its highest line. Steam burns, so open the lid away from you.</li>
+    <li>If the Cook switch will not stay down, wait a few minutes for the pot to cool. Never hold or tape it down.</li>
+    <li>{% if fridge %}Put leftovers in the fridge within 2 hours.{% else %}No fridge? Share the extra and throw away what is left after 2 hours.{% endif %}</li>
+  </ul>
+  <a href="{{ url_for('safety') }}">Read all cooking safety rules</a>
+</section>
+{% endblock %}

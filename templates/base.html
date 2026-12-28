@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Rice Cooker Chef{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='cooker.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top-bar">
+    <a class="brand" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='cooker.svg') }}" alt="" width="36" height="36">
+      Rice Cooker Chef
+    </a>
+    <a href="{{ url_for('safety') }}">Cooking safety</a>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    Prices are rough estimates, not live store prices. Always check food labels for allergens.
+  </footer>
+</body>
+</html>
