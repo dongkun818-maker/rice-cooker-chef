@@ -1,0 +1,444 @@
+[
+  {
+    "id": "egg-veggie-rice",
+    "name": "Egg and Veggie Rice",
+    "summary": "Fried-rice flavor without a frying pan.",
+    "minutes": 45,
+    "servings": 2,
+    "ingredients": [
+      {"id": "rice", "amount": "1 cup"},
+      {"id": "eggs", "amount": "2"},
+      {"id": "frozen_vegetables", "amount": "1 cup"},
+      {"id": "soy_sauce", "amount": "1 tablespoon"}
+    ],
+    "steps": [
+      "Rinse the rice, then put it in the pot with 1 and 1/4 cups of water.",
+      "Spread the frozen vegetables on top. Close the lid and press Cook.",
+      "When the cooker switches to Warm, beat the eggs with the soy sauce in a bowl.",
+      "Open the lid away from your face. Pour the egg over the rice, add 2 tablespoons of water and stir well.",
+      "Close the lid and press Cook again for about 5 minutes, then leave it on Warm for 10 minutes.",
+      "Stir and check the egg. Cook longer if any of it is still runny."
+    ],
+    "done_when": "The egg is completely firm with no liquid egg left, and the vegetables are steaming hot.",
+    "safety": ["Wash your hands and the bowl after touching raw egg."]
+  },
+  {
+    "id": "tomato-egg-rice",
+    "name": "Tomato Egg Rice",
+    "summary": "A classic home-style pair cooked straight into the rice.",
+    "minutes": 50,
+    "servings": 2,
+    "ingredients": [
+      {"id": "rice", "amount": "1 cup"},
+      {"id": "canned_tomatoes", "amount": "1 can, with juice"},
+      {"id": "eggs", "amount": "2"},
+      {"id": "sugar", "amount": "1 teaspoon", "optional": true},
+      {"id": "salt", "amount": "1/4 teaspoon", "optional": true}
+    ],
+    "steps": [
+      "Rinse the rice, then put it in the pot with the tomatoes, their juice and 1/2 cup of water. Stir.",
+      "Close the lid and press Cook.",
+      "When the cooker switches to Warm, beat the eggs in a bowl.",
+      "Open the lid away from your face. Pour the egg over the rice, add 2 tablespoons of water and stir well.",
+      "Close the lid and press Cook again for about 5 minutes, then leave it on Warm for 10 minutes.",
+      "Check the egg, season and eat hot."
+    ],
+    "done_when": "The egg is completely firm and the rice is soft all the way through.",
+    "safety": ["Wash your hands and the bowl after touching raw egg."]
+  },
+  {
+    "id": "tuna-corn-rice",
+    "name": "Tuna Corn Rice",
+    "summary": "Everything comes from the cupboard, so you need no fridge.",
+    "minutes": 40,
+    "servings": 2,
+    "ingredients": [
+      {"id": "rice", "amount": "1 cup"},
+      {"id": "canned_tuna", "amount": "1 can, drained"},
+      {"id": "canned_corn", "amount": "1 small can, drained"},
+      {"id": "soy_sauce", "amount": "1 tablespoon"}
+    ],
+    "steps": [
+      "Rinse the rice, then put it in the pot with 1 and 1/4 cups of water and the soy sauce.",
+      "Spread the corn and tuna on top without stirring.",
+      "Close the lid and press Cook.",
+      "When the cooker switches to Warm, wait 10 minutes with the lid closed.",
+      "Open the lid away from your face, stir and eat hot."
+    ],
+    "done_when": "The rice is soft and the tuna is steaming hot.",
+    "safety": ["Do not use a can that is bulging, leaking or badly dented."]
+  },
+  {
+    "id": "black-bean-salsa-rice",
+    "name": "Black Bean Salsa Rice",
+    "summary": "A burrito bowl without the burrito.",
+    "minutes": 40,
+    "servings": 2,
+    "ingredients": [
+      {"id": "rice", "amount": "1 cup"},
+      {"id": "canned_black_beans", "amount": "1 can, drained and rinsed"},
+      {"id": "salsa", "amount": "1/2 cup"},
+      {"id": "cheese", "amount": "a handful", "optional": true}
+    ],
+    "steps": [
+      "Rinse the rice, then put it in the pot with 1 cup of water and the salsa. Stir.",
+      "Spread the beans on top. Close the lid and press Cook.",
+      "When the cooker switches to Warm, wait 10 minutes with the lid closed.",
+      "Open the lid away from your face and stir. Top with cheese if you have it."
+    ],
+    "done_when": "The rice is soft and the beans are steaming hot.",
+    "safety": ["Use canned beans. Dried beans need soaking and hard boiling first, which a rice cooker may not do safely."]
+  },
+  {
+    "id": "red-lentil-dal",
+    "name": "Red Lentil Dal",
+    "summary": "Cheap, filling and full of protein. Red lentils need no soaking.",
+    "minutes": 40,
+    "servings": 2,
+    "ingredients": [
+      {"id": "red_lentils", "amount": "3/4 cup"},
+      {"id": "canned_tomatoes", "amount": "1 can, with juice"},
+      {"id": "curry_powder", "amount": "2 teaspoons"},
+      {"id": "onion", "amount": "1/2, chopped", "optional": true},
+      {"id": "salt", "amount": "1/2 teaspoon", "optional": true}
+    ],
+    "steps": [
+      "Rinse the lentils until the water is mostly clear.",
+      "Put the lentils, tomatoes, curry powder, onion and 2 cups of water in the pot. Stir.",
+      "Close the lid, press Cook and set a timer for 30 minutes.",
+      "Stay nearby. Stir every 10 minutes, and add a splash of water if it looks dry.",
+      "When the lentils are soft, switch to Warm by hand. Add salt and eat hot."
+    ],
+    "done_when": "The lentils fall apart when you press them with a spoon.",
+    "safety": ["Lentils foam when they boil. If foam reaches the lid, open it carefully and stir."]
+  },
+  {
+    "id": "coconut-chickpea-rice",
+    "name": "Coconut Chickpea Curry Rice",
+    "summary": "A creamy one-pot curry made only from cupboard food.",
+    "minutes": 45,
+    "servings": 2,
+    "ingredients": [
+      {"id": "rice", "amount": "1 cup"},
+      {"id": "canned_chickpeas", "amount": "1 can, drained and rinsed"},
+      {"id": "coconut_milk", "amount": "1 can"},
+      {"id": "curry_powder", "amount": "2 teaspoons"},
+      {"id": "salt", "amount": "1/2 teaspoon", "optional": true}
+    ],
+    "steps": [
+      "Rinse the rice, then put it in the pot.",
+      "Add the coconut milk, curry powder and 1/4 cup of water. Stir well.",
+      "Add the chickpeas. Close the lid and press Cook.",
+      "After 15 minutes, open the lid away from your face, stir the bottom once and close it again.",
+      "When the cooker switches to Warm, wait 10 minutes. Stir, add salt and eat hot."
+    ],
+    "done_when": "The rice is soft and most of the coconut milk is absorbed.",
+    "safety": ["Coconut milk can burn on the bottom, so do not skip the stir."]
+  },
+  {
+    "id": "egg-congee",
+    "name": "Egg Congee",
+    "summary": "Soft rice porridge for cold mornings and sick days.",
+    "minutes": 60,
+    "servings": 1,
+    "ingredients": [
+      {"id": "rice", "amount": "1/3 cup"},
+      {"id": "eggs", "amount": "1"},
+      {"id": "soy_sauce", "amount": "2 teaspoons"}
+    ],
+    "steps": [
+      "Rinse the rice, then put it in the pot with 3 cups of water.",
+      "Close the lid. Use the Porridge setting if you have one. If not, press Cook and set a timer for 45 minutes.",
+      "Stay nearby and stir every 10 minutes so it does not stick or boil over.",
+      "When the rice is broken and creamy, beat the egg in a bowl. Pour it in slowly while you stir.",
+      "Keep it bubbling on Cook for 3 more minutes, then switch to Warm by hand.",
+      "Add the soy sauce and eat hot."
+    ],
+    "done_when": "The rice is creamy and the egg has turned into firm ribbons.",
+    "safety": ["Porridge can boil over. Never fill the pot past the highest line."]
+  },
+  {
+    "id": "peanut-banana-oatmeal",
+    "name": "Peanut Butter Banana Oatmeal",
+    "summary": "A hot breakfast that costs very little per bowl.",
+    "minutes": 20,
+    "servings": 1,
+    "ingredients": [
+      {"id": "oats", "amount": "3/4 cup"},
+      {"id": "banana", "amount": "1, sliced"},
+      {"id": "peanut_butter", "amount": "1 tablespoon"}
+    ],
+    "steps": [
+      "Put the oats and 1 and 1/2 cups of water in the pot. Stir.",
+      "Close the lid, press Cook and set a timer for 10 minutes.",
+      "Stay nearby and stir once or twice.",
+      "When the oats are thick, switch to Warm by hand.",
+      "Stir in the peanut butter and top with banana."
+    ],
+    "done_when": "The oats are soft and thick.",
+    "safety": ["Oats can foam up. If foam reaches the lid, open it carefully and stir."]
+  },
+  {
+    "id": "apple-cinnamon-oatmeal",
+    "name": "Apple Cinnamon Oatmeal",
+    "summary": "Tastes like apple pie filling, made from three ingredients.",
+    "minutes": 25,
+    "servings": 1,
+    "ingredients": [
+      {"id": "oats", "amount": "3/4 cup"},
+      {"id": "apple", "amount": "1, washed and chopped small"},
+      {"id": "cinnamon", "amount": "1/2 teaspoon"},
+      {"id": "sugar", "amount": "2 teaspoons", "optional": true}
+    ],
+    "steps": [
+      "Put the apple and 1 and 3/4 cups of water in the pot.",
+      "Close the lid, press Cook and set a timer for 5 minutes.",
+      "Open the lid away from your face. Stir in the oats and cinnamon.",
+      "Cook for about 10 more minutes. Stay nearby and stir once or twice.",
+      "When the oats are thick, switch to Warm by hand and add sugar if you like."
+    ],
+    "done_when": "The apple is soft and the oats are thick.",
+    "safety": ["Oats can foam up. If foam reaches the lid, open it carefully and stir."]
+  },
+  {
+    "id": "one-pot-tomato-pasta",
+    "name": "One-Pot Tomato Pasta",
+    "summary": "The pasta cooks in its own sauce, so there is nothing to drain.",
+    "minutes": 30,
+    "servings": 2,
+    "ingredients": [
+      {"id": "pasta", "amount": "1 and 1/2 cups"},
+      {"id": "canned_tomatoes", "amount": "1 can, with juice"},
+      {"id": "onion", "amount": "1/2, chopped", "optional": true},
+      {"id": "cheese", "amount": "a handful", "optional": true},
+      {"id": "salt", "amount": "1/4 teaspoon", "optional": true}
+    ],
+    "steps": [
+      "Put the pasta, tomatoes, onion, salt and 1 and 1/2 cups of water in the pot. Push the pasta under the liquid.",
+      "Close the lid, press Cook and set a timer for 20 minutes.",
+      "Stir every 5 minutes so the pasta does not stick. Add a splash of water if it looks dry.",
+      "Taste one piece. When it is soft, switch to Warm by hand.",
+      "Top with cheese if you have it."
+    ],
+    "done_when": "The pasta is soft with no hard center and the sauce is thick.",
+    "safety": ["Tomato sauce splashes. Open the lid slowly and away from your face."]
+  },
+  {
+    "id": "mac-and-cheese",
+    "name": "Rice Cooker Mac and Cheese",
+    "summary": "Real cheese and one pot to wash.",
+    "minutes": 30,
+    "servings": 2,
+    "ingredients": [
+      {"id": "pasta", "amount": "1 and 1/2 cups"},
+      {"id": "milk", "amount": "1/2 cup"},
+      {"id": "cheese", "amount": "1 cup"},
+      {"id": "frozen_vegetables", "amount": "1/2 cup", "optional": true}
+    ],
+    "steps": [
+      "Put the pasta and 2 cups of water in the pot. Add the frozen vegetables if you have them.",
+      "Close the lid, press Cook and set a timer for 15 minutes. Stir every 5 minutes.",
+      "When the pasta is soft and most of the water is gone, stir in the milk.",
+      "Keep cooking for 3 minutes until it bubbles, then switch to Warm by hand.",
+      "Add the cheese in small handfuls and stir until it melts."
+    ],
+    "done_when": "The pasta is soft and the sauce is steaming hot and smooth.",
+    "safety": ["Milk boils over fast. Stay next to the cooker after you add it."]
+  },
+  {
+    "id": "egg-veggie-noodle-soup",
+    "name": "Egg and Veggie Noodle Soup",
+    "summary": "Instant noodles, upgraded with protein and vegetables.",
+    "minutes": 25,
+    "servings": 1,
+    "ingredients": [
+      {"id": "instant_noodles", "amount": "1 packet, with seasoning"},
+      {"id": "eggs", "amount": "1"},
+      {"id": "frozen_vegetables", "amount": "1/2 cup"}
+    ],
+    "steps": [
+      "Put 2 and 1/2 cups of water and the frozen vegetables in the pot.",
+      "Close the lid and press Cook until the water is boiling, about 10 minutes.",
+      "Open the lid away from your face. Add the noodles and half of the seasoning packet.",
+      "Crack the egg into a bowl, slide it into the soup and close the lid.",
+      "Cook for 6 to 8 minutes, then switch to Warm by hand. Cut the egg open to check it."
+    ],
+    "done_when": "The egg white and yolk are both firm.",
+    "safety": ["Wash your hands and the bowl after touching raw egg."]
+  },
+  {
+    "id": "steamed-sweet-potatoes",
+    "name": "Steamed Sweet Potatoes",
+    "summary": "One ingredient and almost no work.",
+    "minutes": 45,
+    "servings": 2,
+    "ingredients": [
+      {"id": "sweet_potato", "amount": "2 small, scrubbed and cut into thick slices"},
+      {"id": "peanut_butter", "amount": "1 tablespoon", "optional": true},
+      {"id": "cinnamon", "amount": "a pinch", "optional": true}
+    ],
+    "steps": [
+      "Put the sweet potato slices in the pot with 1 cup of water.",
+      "Close the lid, press Cook and set a timer for 30 minutes.",
+      "Check the water after 15 minutes and add 1/4 cup if the pot is almost dry.",
+      "Push a fork into the thickest slice. If it is still hard, add 1/4 cup of water and cook for 10 more minutes.",
+      "Lift the slices out with a spoon and add your toppings."
+    ],
+    "done_when": "A fork slides into the thickest slice easily.",
+    "safety": ["Do not let the pot boil dry."]
+  },
+  {
+    "id": "potato-corn-chowder",
+    "name": "Potato Corn Chowder",
+    "summary": "A thick, warm soup for winter evenings.",
+    "minutes": 45,
+    "servings": 2,
+    "ingredients": [
+      {"id": "potato", "amount": "2 medium, washed and cut into small cubes"},
+      {"id": "canned_corn", "amount": "1 small can, drained"},
+      {"id": "milk", "amount": "3/4 cup"},
+      {"id": "onion", "amount": "1/2, chopped", "optional": true},
+      {"id": "cheese", "amount": "a handful", "optional": true},
+      {"id": "salt", "amount": "1/2 teaspoon", "optional": true}
+    ],
+    "steps": [
+      "Put the potato, onion and 2 cups of water in the pot.",
+      "Close the lid, press Cook and set a timer for 25 minutes.",
+      "When the potato is very soft, crush some of it with a spoon to thicken the soup.",
+      "Stir in the corn, milk and salt. Cook for about 5 minutes until it bubbles gently.",
+      "Switch to Warm by hand. Top with cheese if you have it."
+    ],
+    "done_when": "The potato breaks apart easily and the soup is steaming hot.",
+    "safety": ["Cut off green or sprouting parts of a potato, and throw it away if it tastes bitter.", "Milk boils over fast. Stay next to the cooker after you add it."]
+  },
+  {
+    "id": "sausage-cabbage-rice",
+    "name": "Sausage Cabbage Rice",
+    "summary": "The sausage seasons the whole pot while it steams.",
+    "minutes": 45,
+    "servings": 2,
+    "ingredients": [
+      {"id": "rice", "amount": "1 cup"},
+      {"id": "cooked_sausage", "amount": "2 links, sliced"},
+      {"id": "cabbage", "amount": "2 cups, chopped"},
+      {"id": "soy_sauce", "amount": "1 tablespoon"}
+    ],
+    "steps": [
+      "Check that the sausage label says \"fully cooked\".",
+      "Rinse the rice, then put it in the pot with 1 and 1/4 cups of water and the soy sauce.",
+      "Lay the cabbage on the rice and the sausage on top.",
+      "Close the lid and press Cook.",
+      "When the cooker switches to Warm, wait 10 minutes. Open the lid away from your face and stir."
+    ],
+    "done_when": "The cabbage is soft and the sausage is steaming hot all the way through.",
+    "safety": ["Do not use raw sausage in this recipe."]
+  },
+  {
+    "id": "kimchi-tofu-stew",
+    "name": "Kimchi Tofu Stew",
+    "summary": "Spicy, sour and good over leftover rice.",
+    "minutes": 30,
+    "servings": 2,
+    "ingredients": [
+      {"id": "kimchi", "amount": "1 cup, with juice"},
+      {"id": "tofu", "amount": "1/2 block, cubed"},
+      {"id": "soy_sauce", "amount": "2 teaspoons"},
+      {"id": "sugar", "amount": "1/2 teaspoon", "optional": true}
+    ],
+    "steps": [
+      "Put the kimchi, soy sauce, sugar and 1 and 1/2 cups of water in the pot. Stir.",
+      "Close the lid, press Cook and set a timer for 15 minutes.",
+      "Open the lid away from your face and add the tofu gently.",
+      "Cook for 8 more minutes, then switch to Warm by hand and eat hot."
+    ],
+    "done_when": "The stew is bubbling and the tofu is hot in the middle.",
+    "safety": ["Keep unused tofu covered with water in the fridge."]
+  },
+  {
+    "id": "mushroom-tofu-rice",
+    "name": "Mushroom Tofu Rice",
+    "summary": "A savory vegetarian bowl.",
+    "minutes": 45,
+    "servings": 2,
+    "ingredients": [
+      {"id": "rice", "amount": "1 cup"},
+      {"id": "mushrooms", "amount": "1 cup, sliced"},
+      {"id": "tofu", "amount": "1/2 block, cubed"},
+      {"id": "soy_sauce", "amount": "2 tablespoons"}
+    ],
+    "steps": [
+      "Rinse the rice, then put it in the pot with 1 cup of water and the soy sauce. Mushrooms release water, so you need less.",
+      "Spread the mushrooms and tofu on top without stirring.",
+      "Close the lid and press Cook.",
+      "When the cooker switches to Warm, wait 10 minutes. Open the lid away from your face, stir gently and eat hot."
+    ],
+    "done_when": "The mushrooms are soft and dark, and the rice is cooked through.",
+    "safety": ["Use shop-bought mushrooms only. Never cook wild mushrooms you picked yourself."]
+  },
+  {
+    "id": "tomato-chickpea-couscous",
+    "name": "Tomato Chickpea Couscous",
+    "summary": "One of the fastest full meals here, with no fridge needed.",
+    "minutes": 20,
+    "servings": 2,
+    "ingredients": [
+      {"id": "couscous", "amount": "1 cup"},
+      {"id": "canned_chickpeas", "amount": "1 can, drained and rinsed"},
+      {"id": "canned_tomatoes", "amount": "1 can, with juice"},
+      {"id": "curry_powder", "amount": "1 teaspoon", "optional": true},
+      {"id": "salt", "amount": "1/4 teaspoon", "optional": true}
+    ],
+    "steps": [
+      "Put the chickpeas, tomatoes, curry powder, salt and 1/2 cup of water in the pot.",
+      "Close the lid and press Cook until it boils, about 10 minutes.",
+      "Open the lid away from your face and stir in the couscous.",
+      "Close the lid, switch to Warm by hand and wait 7 minutes.",
+      "Fluff with a spoon and eat hot."
+    ],
+    "done_when": "The couscous is soft and has absorbed the liquid.",
+    "safety": ["Do not use a can that is bulging, leaking or badly dented."]
+  },
+  {
+    "id": "giant-banana-pancake",
+    "name": "Giant Rice Cooker Pancake",
+    "summary": "One thick, fluffy pancake shaped like your pot.",
+    "minutes": 50,
+    "servings": 2,
+    "ingredients": [
+      {"id": "pancake_mix", "amount": "1 and 1/2 cups"},
+      {"id": "banana", "amount": "1, sliced", "optional": true},
+      {"id": "cinnamon", "amount": "a pinch", "optional": true}
+    ],
+    "steps": [
+      "Mix the pancake mix with 1 cup of water in a bowl. A few lumps are fine.",
+      "Wipe the inside of the pot with a little oil or butter if you have some. Pour in the batter and add the banana.",
+      "Close the lid and press Cook. The cooker will switch to Warm early, which is normal.",
+      "Wait 5 minutes on Warm, then press Cook again. Repeat until the top is dry, usually 3 or 4 times.",
+      "Push a clean toothpick or fork into the center. If wet batter sticks to it, repeat the cycle.",
+      "Unplug the cooker, let the pot cool for 5 minutes and turn the pancake onto a plate."
+    ],
+    "done_when": "A toothpick pushed into the center comes out clean.",
+    "safety": ["Do not taste raw batter. Raw flour and egg can make you sick."]
+  },
+  {
+    "id": "peanut-pasta",
+    "name": "Peanut Butter Noodles",
+    "summary": "A sesame-noodle style bowl from three cupboard items.",
+    "minutes": 25,
+    "servings": 2,
+    "ingredients": [
+      {"id": "pasta", "amount": "1 and 1/2 cups"},
+      {"id": "peanut_butter", "amount": "2 tablespoons"},
+      {"id": "soy_sauce", "amount": "1 tablespoon"},
+      {"id": "sugar", "amount": "1 teaspoon", "optional": true}
+    ],
+    "steps": [
+      "Put the pasta and 2 and 1/4 cups of water in the pot.",
+      "Close the lid, press Cook and set a timer for 15 minutes. Stir every 5 minutes.",
+      "When the pasta is soft and only a little water is left, switch to Warm by hand.",
+      "Stir in the peanut butter, soy sauce and sugar until the sauce is smooth."
+    ],
+    "done_when": "The pasta is soft with no hard center and is coated in sauce.",
+    "safety": ["Peanut is a common allergen. Ask before you share this one."]
+  }
+]
