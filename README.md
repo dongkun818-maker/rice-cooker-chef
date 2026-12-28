@@ -4,7 +4,7 @@ Enter the food you have and the money you can spend. Get recipes you can make wi
 
 - **Event:** Cosmo Hacks 2026, theme "Tech for Student or Community Life"
 - **Division:** College+
-- **Team:** solo entry by dongkun818
+- **Team:** solo entry by Dongkun Liu
 
 ## Problem
 
