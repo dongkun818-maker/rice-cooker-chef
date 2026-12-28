@@ -22,19 +22,19 @@ Target length: about 2 minutes 30 seconds. The video must be between 2 and 3 min
 
 ### 0:35 to 1:20, use the app
 
-**Do:** tap White rice and Soy sauce. Type `tuna, corn`. Set the budget to `3`. Tap "I have no fridge". Tap "Find recipes".
+**Do:** type `tuna, corn` in the box at the top. Tap White rice and Soy sauce. Set the budget to `3`. Tap "I have no fridge". Tap the red "Find recipes" button, which stays at the bottom of a narrow window.
 
-> I have rice and soy sauce. I can also type ingredients, so I'll add tuna and corn. I have three dollars to spend, and no fridge.
+> I can type what I have, like tuna and corn, or just tap it. I also have rice and soy sauce. I have three dollars to spend, and no fridge.
 
-**Do:** point at "Cook now", then scroll to "Within your budget".
+**Do:** point at "Cook now" and its dark card, then scroll to "Within your budget".
 
-> The red light means I can cook this now: Tuna Corn Rice. The amber light shows recipes that fit my budget. For each one, I see what to buy and about how much it costs. These prices are estimates, not live store prices.
+> The red light means I can cook this now: Tuna Corn Rice. The amber light shows recipes that fit my budget. Each card is a small shopping list, with what to buy and about how much it costs. These prices are estimates, not live store prices.
 
 ### 1:20 to 1:45, open Tuna Corn Rice
 
-**Do:** scroll slowly through the ingredients, steps and safety box. Tick one step.
+**Do:** scroll slowly through the ingredients, steps and safety box. Tap the number of one step, so it turns into a check mark.
 
-> Every recipe uses only a rice cooker. I can tick off the steps, and it tells me how to know when the food is done. For safety, no recipe uses raw meat, and every recipe has safety tips.
+> Every recipe uses only a rice cooker. I can check off the steps, and it tells me how to know when the food is done. For safety, no recipe uses raw meat, and every recipe has safety tips.
 
 ### 1:45 to 2:20, show `check_recipe` in the editor
 
