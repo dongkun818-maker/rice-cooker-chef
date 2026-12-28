@@ -2,35 +2,44 @@
 {% block title %}Your recipes | Rice Cooker Chef{% endblock %}
 
 {% macro recipe_card(result) %}
-<li class="card">
+<li class="card {% if result.status == 'ready' %}card-ready{% endif %}">
   <h3><a href="{{ url_for('recipe_page', recipe_id=result.recipe.id) }}?{{ query }}">{{ result.recipe.name }}</a></h3>
   <p>{{ result.recipe.summary }}</p>
-  <p class="facts">{{ result.recipe.minutes }} min, serves {{ result.recipe.servings }}</p>
+  <ul class="tags">
+    <li>{{ result.recipe.minutes }} min</li>
+    <li>Serves {{ result.recipe.servings }}</li>
+  </ul>
   {% if result.missing %}
-  <p class="buy">
-    <strong>Buy for about {{ result.cost_cents|dollars }}:</strong>
-    {% for item in result.missing %}{{ item.name }} ({{ item.price_cents|dollars }}){% if not loop.last %}, {% endif %}{% endfor %}
-  </p>
+  <ul class="shopping">
+    {% for item in result.missing %}
+    <li><span>Buy: {{ item.name }}</span> <span>{{ item.price_cents|dollars }}</span></li>
+    {% endfor %}
+    {% if result.missing|length > 1 %}
+    <li class="total"><span>Total, about</span> <span>{{ result.cost_cents|dollars }}</span></li>
+    {% endif %}
+  </ul>
   {% endif %}
   {% if result.status == "over_budget" %}
-  <p class="buy">You are {{ result.short_by_cents|dollars }} short.</p>
+  <p class="short-by">You are {{ result.short_by_cents|dollars }} short.</p>
   {% endif %}
 </li>
 {% endmacro %}
 
-{% block content %}
+{% block heading %}
 <a class="back" href="{{ url_for('home') }}?{{ query }}">&larr; Change my answers</a>
 <h1>Your recipes</h1>
-<p class="intro">
-  You have: {% if owned_names %}{{ owned_names|join(", ") }}{% else %}nothing yet{% endif %}.
-  Budget: {{ budget_cents|dollars }} per recipe.
-</p>
+<p>You have: {% if owned_names %}{{ owned_names|join(", ") }}{% else %}nothing yet{% endif %}.</p>
+<p>Budget: {{ budget_cents|dollars }} per recipe.</p>
+{% endblock %}
 
+{% block content %}
 {% if form.unknown_words %}
 <div class="notice">
   {% for unknown in form.unknown_words %}
-  <p>We did not use &ldquo;{{ unknown.word }}&rdquo;.
-    {% if unknown.suggestion %}Did you mean {{ unknown.suggestion }}?{% else %}None of our recipes use it yet.{% endif %}</p>
+  <p>We did not use &ldquo;{{ unknown.word|truncate(40) }}&rdquo;.
+    {% if unknown.suggestion %}Did you mean {{ unknown.suggestion }}?
+    {% elif not unknown.is_english %}Please type ingredients in English, or tap them in the list.
+    {% else %}None of our recipes use it yet.{% endif %}</p>
   {% endfor %}
 </div>
 {% endif %}
@@ -46,7 +55,7 @@
 {% if groups.affordable %}
 <section>
   <h2 class="lamp lamp-warm">Within your budget</h2>
-  <p class="hint">Fewest things to buy come first.</p>
+  <p class="hint">Fewest things to buy come first. Prices are estimates.</p>
   <ul class="cards">{% for result in groups.affordable %}{{ recipe_card(result) }}{% endfor %}</ul>
 </section>
 {% endif %}

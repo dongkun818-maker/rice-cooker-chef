@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Page not found | Rice Cooker Chef{% endblock %}
 
-{% block content %}
+{% block heading %}
 <h1>We could not find that page</h1>
+{% endblock %}
+
+{% block content %}
 <p><a href="{{ url_for('home') }}">Start a new recipe search</a></p>
 {% endblock %}

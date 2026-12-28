@@ -1,47 +1,59 @@
 {% extends "base.html" %}
 {% block title %}{{ recipe.name }} | Rice Cooker Chef{% endblock %}
 
-{% block content %}
+{% block heading %}
+{% if query %}
 <a class="back" href="{{ url_for('results') }}?{{ query }}">&larr; All my recipes</a>
+{% else %}
+<a class="back" href="{{ url_for('home') }}">&larr; Find more recipes</a>
+{% endif %}
 <h1>{{ recipe.name }}</h1>
-<p class="intro">{{ recipe.summary }}</p>
-<p class="facts">
-  {{ recipe.minutes }} min, serves {{ recipe.servings }}{% if vegetarian %}, vegetarian{% endif %}{% if not fridge %}, no fridge needed{% endif %}
-</p>
-<p class="facts">
-  {% if allergens %}Contains or may contain: {{ allergens|join(", ") }}.{% else %}No major allergens listed.{% endif %}
-  Check your own labels.
-</p>
+<p>{{ recipe.summary }}</p>
+<ul class="tags">
+  <li>{{ recipe.minutes }} min</li>
+  <li>Serves {{ recipe.servings }}</li>
+  {% if vegetarian %}<li>Vegetarian</li>{% endif %}
+  {% if not fridge %}<li>No fridge needed</li>{% endif %}
+</ul>
+{% endblock %}
 
-<section class="panel">
-  <h2>Ingredients</h2>
-  <ul class="ingredient-list">
-    {% for item in recipe.ingredients %}
-    {% set ingredient = ingredients[item.id] %}
-    <li>
-      <span><strong>{{ ingredient.name }}</strong>, {{ item.amount }}</span>
-      <span class="ingredient-status">
-        {% if item.id in owned_ids %}You have it
-        {% elif item.optional %}Optional
-        {% else %}Buy: {{ ingredient.pack }}, about {{ ingredient.price_cents|dollars }}{% endif %}
-        {% if ingredient.needs_fridge %}<br>Keep cold{% endif %}
-      </span>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="hint">1 cup here means the small cup that comes with a rice cooker (180 ml).</p>
-</section>
+{% block content %}
+<div class="recipe-layout">
+  <section class="panel">
+    <h2>Ingredients</h2>
+    <ul class="ingredient-list">
+      {% for item in recipe.ingredients %}
+      {% set ingredient = ingredients[item.id] %}
+      <li>
+        <span><strong>{{ ingredient.name }}</strong><br>{{ item.amount }}</span>
+        <span class="ingredient-status">
+          {% if item.id in form.owned_ids %}<span class="have-it">You have it</span>
+          {% elif item.optional and ingredient.needs_fridge and form.no_fridge %}Skip this, it needs a fridge
+          {% elif item.optional %}Optional
+          {% else %}Buy {{ ingredient.pack }}, about {{ ingredient.price_cents|dollars }}{% endif %}
+          {% if ingredient.needs_fridge and not form.no_fridge %}<br>Keep cold{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="hint">1 cup means the small cup that comes with a rice cooker (180 ml).</p>
+    <p class="hint">
+      {% if allergens %}Contains or may contain: {{ allergens|join(", ") }}.{% else %}No major allergens listed.{% endif %}
+      Check your own labels.
+    </p>
+  </section>
 
-<section class="panel">
-  <h2>Steps</h2>
-  <p class="hint">Tick each step as you go.</p>
-  <ol class="steps">
-    {% for step in recipe.steps %}
-    <li><label><input type="checkbox"> <span>{{ step }}</span></label></li>
-    {% endfor %}
-  </ol>
-  <p class="done-when"><strong>It is done when:</strong> {{ recipe.done_when }}</p>
-</section>
+  <section class="panel">
+    <h2>Steps</h2>
+    <p class="hint">Tap a step when you finish it.</p>
+    <ol class="steps">
+      {% for step in recipe.steps %}
+      <li><label><input type="checkbox"><span>{{ step }}</span></label></li>
+      {% endfor %}
+    </ol>
+    <p class="done-when"><strong>It is done when:</strong> {{ recipe.done_when }}</p>
+  </section>
+</div>
 
 <section class="panel safety-panel">
   <h2>Stay safe</h2>

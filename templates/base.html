@@ -8,12 +8,14 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header class="top-bar">
-    <a class="brand" href="{{ url_for('home') }}">
-      <img src="{{ url_for('static', filename='cooker.svg') }}" alt="" width="36" height="36">
-      Rice Cooker Chef
-    </a>
-    <a href="{{ url_for('safety') }}">Cooking safety</a>
+  <header class="lid">
+    <div class="top-bar">
+      <a class="brand" href="{{ url_for('home') }}">Rice Cooker Chef</a>
+      <a href="{{ url_for('safety') }}">Cooking safety</a>
+    </div>
+    <div class="page-title">
+      {% block heading %}{% endblock %}
+    </div>
   </header>
   <main>
     {% block content %}{% endblock %}

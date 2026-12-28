@@ -1,16 +1,23 @@
 {% extends "base.html" %}
 
+{% block heading %}
+<div class="hero">
+  <div>
+    <h1>No kitchen? Cook with just a rice cooker.</h1>
+    <p>Tell us what food you have and what you can spend.</p>
+  </div>
+  <img src="{{ url_for('static', filename='hero.svg') }}" alt="" width="120" height="130">
+</div>
+{% endblock %}
+
 {% block content %}
-<h1>No kitchen? Cook with just a rice cooker.</h1>
-<p class="intro">Tell us what food you have and what you can spend. We check {{ recipe_count }} recipes that need nothing but a rice cooker.</p>
-
-<form action="{{ url_for('results') }}" method="get">
-  {% if error %}
-  <p class="error" role="alert" id="budget-error">{{ error }}</p>
-  {% endif %}
-
+<form class="search-form" action="{{ url_for('results') }}" method="get">
   <section class="panel">
     <h2>What do you have?</h2>
+    <label class="field-label" for="typed">Type your ingredients in English</label>
+    <input class="text-field" type="text" id="typed" name="typed" maxlength="500" placeholder="ramen, tuna, corn" value="{{ form.typed_text }}">
+
+    <p class="or-tap">Or tap what you have:</p>
     {% for category, items in categories.items() %}
     <fieldset>
       <legend>{{ category }}</legend>
@@ -24,44 +31,52 @@
       </div>
     </fieldset>
     {% endfor %}
-
-    <label class="field-label" for="typed">Or type them, separated by commas</label>
-    <input class="text-field" type="text" id="typed" name="typed" maxlength="500" placeholder="ramen, tuna, corn" value="{{ form.typed_text }}">
   </section>
 
-  <section class="panel">
-    <h2>What can you spend?</h2>
-    <label class="field-label" for="budget">Budget for missing ingredients, in US dollars</label>
-    <input class="text-field budget-field" type="text" inputmode="decimal" id="budget" name="budget" value="{{ form.budget_text }}"
-      {% if error %}aria-invalid="true" aria-describedby="budget-error"{% endif %}>
-    <p class="hint">Enter 0 to use only what you already have.</p>
-  </section>
-
-  <section class="panel">
-    <h2>Anything we should know?</h2>
-    <div class="chips">
-      <label class="chip">
-        <input type="checkbox" name="no_fridge" value="yes" {% if form.no_fridge %}checked{% endif %}>
-        <span>I have no fridge</span>
-      </label>
-      <label class="chip">
-        <input type="checkbox" name="vegetarian" value="yes" {% if form.vegetarian %}checked{% endif %}>
-        <span>Vegetarian only</span>
-      </label>
-    </div>
-    <fieldset>
-      <legend>Hide recipes that contain</legend>
-      <div class="chips">
-        {% for allergen in allergens %}
-        <label class="chip">
-          <input type="checkbox" name="avoid" value="{{ allergen }}" {% if allergen in form.avoid %}checked{% endif %}>
-          <span>{{ allergen|capitalize }}</span>
-        </label>
-        {% endfor %}
+  <div class="options">
+    <section class="panel">
+      <h2>What can you spend?</h2>
+      <label class="field-label" for="budget">Budget for missing ingredients</label>
+      <div class="money-field">
+        <span aria-hidden="true">$</span>
+        {# After an error, autofocus makes the browser scroll straight to this box. #}
+        <input class="text-field" type="text" inputmode="decimal" id="budget" name="budget" value="{{ form.budget_text }}"
+          {% if error %}autofocus aria-invalid="true" aria-describedby="budget-error"{% endif %}>
       </div>
-    </fieldset>
-  </section>
+      {% if error %}
+      <p class="error" role="alert" id="budget-error">{{ error }}</p>
+      {% endif %}
+      <p class="hint">In US dollars. Enter 0 to use only what you have.</p>
+    </section>
 
-  <button class="main-button" type="submit">Find recipes</button>
+    <section class="panel">
+      <h2>Anything we should know?</h2>
+      <div class="chips">
+        <label class="chip">
+          <input type="checkbox" name="no_fridge" value="yes" {% if form.no_fridge %}checked{% endif %}>
+          <span>I have no fridge</span>
+        </label>
+        <label class="chip">
+          <input type="checkbox" name="vegetarian" value="yes" {% if form.vegetarian %}checked{% endif %}>
+          <span>Vegetarian only</span>
+        </label>
+      </div>
+      <fieldset>
+        <legend>Hide recipes that contain</legend>
+        <div class="chips">
+          {% for allergen in allergens %}
+          <label class="chip">
+            <input type="checkbox" name="avoid" value="{{ allergen }}" {% if allergen in form.avoid %}checked{% endif %}>
+            <span>{{ allergen|capitalize }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+    </section>
+  </div>
+
+  <div class="submit-bar">
+    <button class="main-button" type="submit">Find recipes</button>
+  </div>
 </form>
 {% endblock %}

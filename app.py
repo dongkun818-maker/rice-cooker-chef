@@ -4,7 +4,7 @@ Each function below answers one page address (a "route"). The functions read
 the user's form, ask matcher.py for an answer, and fill in an HTML template.
 """
 
-import math
+import re
 
 from flask import Flask, abort, render_template, request
 
@@ -13,6 +13,8 @@ import matcher
 DEFAULT_BUDGET = "5"
 MAX_BUDGET_DOLLARS = 1000
 MAX_TYPED_LENGTH = 500
+# Accepts 5, 7.50, .50, $5 and -5, but not 1e2 or nan.
+BUDGET_PATTERN = r"-?\$?\s*(\d+\.?\d*|\.\d+)"
 
 app = Flask(__name__)
 
@@ -42,14 +44,11 @@ def list_allergens():
 
 def read_budget(budget_text):
     """Return (budget in cents, error message). One of the two is always None."""
-    try:
-        dollars = float(budget_text.strip().removeprefix("$"))
-    except ValueError:
+    budget_text = budget_text.strip()
+    if not re.fullmatch(BUDGET_PATTERN, budget_text):
         return None, "Enter your budget as a number, such as 5 or 7.50."
 
-    # float() also accepts "nan" and "inf", which are not real budgets.
-    if not math.isfinite(dollars):
-        return None, "Enter your budget as a number, such as 5 or 7.50."
+    dollars = float(budget_text.replace("$", "").replace(" ", ""))
     if dollars < 0:
         return None, "Your budget cannot be below 0. Enter 0 to use only what you have."
     if dollars > MAX_BUDGET_DOLLARS:
@@ -119,13 +118,14 @@ def results():
 
 @app.route("/recipe/<recipe_id>")
 def recipe_page(recipe_id):
+    form = read_form()
     for recipe in RECIPES:
         if recipe["id"] == recipe_id:
             return render_template(
                 "recipe.html",
                 recipe=recipe,
                 ingredients=INGREDIENTS,
-                owned_ids=read_form()["owned_ids"],
+                form=form,
                 allergens=sorted(matcher.get_allergens(recipe, INGREDIENTS)),
                 vegetarian=matcher.is_vegetarian(recipe, INGREDIENTS),
                 fridge=matcher.needs_fridge(recipe, INGREDIENTS),

@@ -89,3 +89,42 @@ def test_safety_page_opens(client):
 def test_unknown_pages_return_404(client):
     assert client.get("/recipe/not-a-recipe").status_code == 404
     assert client.get("/nothing-here").status_code == 404
+
+
+# ---------- Bugs found by testing like a picky user ----------
+
+@pytest.mark.parametrize("odd_budget", ["1e2", "1_0", "5,50", "¥5", "五", "9" * 400])
+def test_odd_budgets_are_rejected(odd_budget):
+    budget_cents, error = web_app.read_budget(odd_budget)
+    assert budget_cents is None
+    assert error is not None
+
+
+def test_budget_error_moves_the_user_to_the_budget_box(client):
+    assert "autofocus" in client.get("/results?budget=-5").text
+    assert "autofocus" not in client.get("/").text
+
+
+def test_chinese_ingredient_asks_for_english(client):
+    response = client.get("/results", query_string={"typed": "米饭", "budget": "5"})
+    assert "Please type ingredients in English" in response.text
+    assert "None of our recipes use it yet." not in response.text
+
+
+def test_very_long_word_is_shortened_and_can_wrap(client):
+    response = client.get("/results", query_string={"typed": "x" * 500, "budget": "5"})
+    message = response.text.split('<div class="notice">')[1].split("</div>")[0]
+    assert "x" * 41 not in message
+    assert "overflow-wrap: anywhere" in client.get("/static/style.css").text
+
+
+def test_no_fridge_user_is_told_to_skip_cold_optional_food(client):
+    page = client.get("/recipe/one-pot-tomato-pasta?no_fridge=yes&budget=5").text
+    assert "Skip this, it needs a fridge" in page
+    assert "Keep cold" not in page
+
+
+def test_shared_recipe_link_goes_back_to_the_home_page(client):
+    page = client.get("/recipe/egg-congee").text
+    assert "Find more recipes" in page
+    assert "All my recipes" not in page
