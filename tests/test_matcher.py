@@ -1,6 +1,8 @@
 """Tests for the matching rules. They use a tiny fake menu, so the expected
 answers are easy to check by hand."""
 
+import pytest
+
 import matcher
 
 
@@ -56,12 +58,12 @@ def test_typed_alias_is_understood():
 def test_typo_gets_a_suggestion_but_is_not_added():
     found, unknown = matcher.read_typed_ingredients("potatto", INGREDIENTS)
     assert found == set()
-    assert unknown == [{"word": "potatto", "suggestion": "Potatoes"}]
+    assert unknown == [{"word": "potatto", "suggestion": "Potatoes", "is_english": True}]
 
 
 def test_unknown_food_has_no_suggestion():
     _, unknown = matcher.read_typed_ingredients("dragonfruit", INGREDIENTS)
-    assert unknown == [{"word": "dragonfruit", "suggestion": None}]
+    assert unknown == [{"word": "dragonfruit", "suggestion": None, "is_english": True}]
 
 
 def test_empty_text_finds_nothing():
@@ -118,3 +120,35 @@ def test_no_fridge_filter_ignores_optional_items():
 def test_allergen_filter_also_checks_optional_items():
     # Safer choice: milk is hidden even though the cheese is optional.
     assert ids_in(find(set(), 1000, avoid_allergens=["milk"])["affordable"]) == ["egg-rice"]
+
+
+# ---------- Bugs found by testing like a picky user ----------
+
+@pytest.mark.parametrize("typed_text", [
+    "eggs，tuna", "eggs、tuna", "eggs；tuna", "eggs; tuna", "eggs/tuna", "eggs\ttuna", "eggs and tuna", "Eggs AND tuna",
+])
+def test_many_separators_work(typed_text):
+    found, unknown = matcher.read_typed_ingredients(typed_text, INGREDIENTS)
+    assert found == {"eggs", "tuna"}
+    assert unknown == []
+
+
+@pytest.mark.parametrize("typed_text", ["egg.", "EGGS!!", "2 eggs", "(eggs)", "ｅｇｇｓ"])
+def test_punctuation_and_numbers_are_ignored(typed_text):
+    found, _ = matcher.read_typed_ingredients(typed_text, INGREDIENTS)
+    assert found == {"eggs"}
+
+
+def test_repeated_unknown_food_is_reported_once():
+    _, unknown = matcher.read_typed_ingredients("kale, kale, Kale!", INGREDIENTS)
+    assert [item["word"] for item in unknown] == ["kale"]
+
+
+def test_text_without_letters_is_still_reported():
+    _, unknown = matcher.read_typed_ingredients("🍚", INGREDIENTS)
+    assert [item["word"] for item in unknown] == ["🍚"]
+
+
+def test_chinese_text_is_marked_as_not_english():
+    _, unknown = matcher.read_typed_ingredients("米饭", INGREDIENTS)
+    assert unknown == [{"word": "米饭", "suggestion": None, "is_english": False}]

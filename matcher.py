@@ -7,6 +7,8 @@ All money is stored in cents (whole numbers) to avoid rounding errors.
 
 import difflib
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 DATA_FOLDER = Path(__file__).parent / "data"
@@ -14,6 +16,19 @@ DATA_FOLDER = Path(__file__).parent / "data"
 READY = "ready"
 AFFORDABLE = "affordable"
 OVER_BUDGET = "over_budget"
+
+# Foods can be separated by any of these signs, or by the word "and".
+SEPARATORS = r"[,;/&+\n\t\u3001]|\band\b"
+
+# Words that are too general to accept, but where we know a good suggestion.
+GENERAL_WORDS = {
+    "bean": "canned_black_beans",
+    "sausage": "cooked_sausage",
+    "spaghetti": "pasta",
+    "tomato": "canned_tomatoes",
+    "vegetable": "frozen_vegetables",
+    "veggie": "frozen_vegetables",
+}
 
 
 # ---------- Loading data ----------
@@ -37,7 +52,8 @@ def load_recipes():
 
 def simplify_word(text):
     """Make "  Tomatoes " and "tomato" look the same, so they can match."""
-    text = " ".join(text.lower().split())
+    # Replace punctuation and numbers with spaces: "2 eggs!" becomes "eggs".
+    text = re.sub(r"[\W\d_]+", " ", text.lower()).strip()
     if text.endswith("oes"):
         return text[:-2]
     if text.endswith("s") and not text.endswith("ss"):
@@ -56,6 +72,17 @@ def build_name_lookup(ingredients_by_id):
     return name_lookup
 
 
+def suggest_ingredient(simple_word, name_lookup):
+    """Return the id of a likely ingredient, or None if nothing is close."""
+    if simple_word in GENERAL_WORDS:
+        return GENERAL_WORDS[simple_word]
+    # 0.82 accepts "potatto" for "potato" but rejects "chicken" for "chickpea".
+    close_names = difflib.get_close_matches(simple_word, list(name_lookup), n=1, cutoff=0.82)
+    if len(close_names) > 0:
+        return name_lookup[close_names[0]]
+    return None
+
+
 def read_typed_ingredients(typed_text, ingredients_by_id):
     """Split text such as "eggs, tuna" into known ids and unknown words.
 
@@ -65,20 +92,31 @@ def read_typed_ingredients(typed_text, ingredients_by_id):
     name_lookup = build_name_lookup(ingredients_by_id)
     found_ids = set()
     unknown_words = []
+    words_seen = set()
 
-    for typed_word in typed_text.replace("\n", ",").split(","):
+    # NFKC turns full-width signs from Chinese keyboards into normal ones.
+    typed_text = unicodedata.normalize("NFKC", typed_text)
+
+    for typed_word in re.split(SEPARATORS, typed_text, flags=re.IGNORECASE):
+        typed_word = typed_word.strip()
         simple_word = simplify_word(typed_word)
-        if simple_word == "":
+        if typed_word == "" or simple_word in words_seen:
             continue
+        words_seen.add(simple_word)
+
         if simple_word in name_lookup:
             found_ids.add(name_lookup[simple_word])
             continue
 
-        close_names = difflib.get_close_matches(simple_word, list(name_lookup), n=1, cutoff=0.75)
+        suggested_id = suggest_ingredient(simple_word, name_lookup)
         suggestion = None
-        if len(close_names) > 0:
-            suggestion = ingredients_by_id[name_lookup[close_names[0]]]["name"]
-        unknown_words.append({"word": typed_word.strip(), "suggestion": suggestion})
+        if suggested_id in ingredients_by_id:
+            suggestion = ingredients_by_id[suggested_id]["name"]
+        unknown_words.append({
+            "word": typed_word,
+            "suggestion": suggestion,
+            "is_english": typed_word.isascii(),
+        })
 
     return found_ids, unknown_words
 

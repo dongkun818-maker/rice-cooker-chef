@@ -71,3 +71,23 @@ def test_milk_recipes_warn_about_boiling_over():
 def test_some_recipes_work_without_a_fridge():
     no_fridge_recipes = [recipe for recipe in RECIPES if not matcher.needs_fridge(recipe, INGREDIENTS)]
     assert len(no_fridge_recipes) >= 5
+
+
+def test_every_ingredient_name_and_alias_can_be_typed():
+    for ingredient_id, ingredient in INGREDIENTS.items():
+        for name in [ingredient["name"]] + ingredient["aliases"]:
+            found, unknown = matcher.read_typed_ingredients(name, INGREDIENTS)
+            assert found == {ingredient_id}, name
+            assert unknown == [], name
+
+
+def test_general_words_get_a_suggestion():
+    for word, ingredient_id in matcher.GENERAL_WORDS.items():
+        found, unknown = matcher.read_typed_ingredients(word, INGREDIENTS)
+        assert found == set(), word
+        assert unknown[0]["suggestion"] == INGREDIENTS[ingredient_id]["name"], word
+
+
+def test_chicken_does_not_suggest_chickpeas():
+    _, unknown = matcher.read_typed_ingredients("chicken", INGREDIENTS)
+    assert unknown[0]["suggestion"] is None
